@@ -1,6 +1,8 @@
 # Metallium-entropy
 
-> Part of [Metallium-OS](https://github.com/MetalliumOS). To build the whole system from one clone: `git clone --recursive https://github.com/MetalliumOS/Metallium`.
+[![CI](https://github.com/MetalliumOS/Metallium-entropy/actions/workflows/ci.yml/badge.svg)](https://github.com/MetalliumOS/Metallium-entropy/actions/workflows/ci.yml)
+
+> Part of [Metallium-OS](https://github.com/MetalliumOS). To build the whole system from one clone: `git clone --recursive https://github.com/MetalliumOS/Metallium-OS`.
 
 The entropy driver of [Metallium-OS](https://github.com/MetalliumOS/Metallium-kernel): a virtio-rng device driven from user space.
 Licensed Apache-2.0 OR MIT.
