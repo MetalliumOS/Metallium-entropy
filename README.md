@@ -1,6 +1,6 @@
 # metallium-entropy-userspace
 
-The entropy driver of [Metallium-OS](https://github.com/anthonydarkoonx/metallium-os): a virtio-rng device driven from user space.
+The entropy driver of [Metallium-OS](https://github.com/MetalliumOS/metallium-os): a virtio-rng device driven from user space.
 Licensed Apache-2.0 OR MIT.
 
 The kernel used to read the device itself, once, while it probed the bus. Now it only finds the device, confines it behind the IOMMU
