@@ -1,5 +1,7 @@
 # Metallium-entropy
 
+> Part of [Metallium-OS](https://github.com/MetalliumOS). To build the whole system from one clone: `git clone --recursive https://github.com/MetalliumOS/Metallium`.
+
 The entropy driver of [Metallium-OS](https://github.com/MetalliumOS/Metallium-kernel): a virtio-rng device driven from user space.
 Licensed Apache-2.0 OR MIT.
 
@@ -24,12 +26,16 @@ to the kernel with the `ADD_ENTROPY` system call, which folds them into the gene
 * **A compromised driver** can withhold entropy or contribute bytes it knows, but it cannot read the generator or lower its entropy.
 
 ## Building and testing
-This repository and the OS repository must sit **side by side** (`~/Desktop/Metallium-kernel` and `~/Desktop/Metallium-entropy`,
+This repository and [Metallium-kernel](https://github.com/MetalliumOS/Metallium-kernel) must sit **side by side** (`~/Desktop/Metallium-kernel` and `~/Desktop/Metallium-entropy`,
 say): the manifests refer to each other by relative path.
 
     cargo check                  # here: the driver compiles (on the host too; the system-call layer has host stand-ins)
-    make entropy                 # in the OS repository: a normal boot folds the bytes in without a warning; the debugging modes skip them
-    make test                    # in the OS repository: everything
+    make entropy                 # in Metallium-kernel: a normal boot folds the bytes in without a warning; the debugging modes skip them
+    make test                    # in Metallium-kernel: everything
 
-The kernel side is in the OS repository: `kernel/src/devices.rs` (the device entry and its capabilities), `kernel/src/syscall.rs`
+The kernel side is in Metallium-kernel: `kernel/src/devices.rs` (the device entry and its capabilities), `kernel/src/syscall.rs`
 (`ADD_ENTROPY`) and `kernel/src/rand.rs`.
+
+## Licence
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT), at your option.
