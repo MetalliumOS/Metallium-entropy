@@ -1,6 +1,6 @@
-# metallium-entropy-userspace
+# Metallium-entropy
 
-The entropy driver of [Metallium-OS](https://github.com/MetalliumOS/metallium-os): a virtio-rng device driven from user space.
+The entropy driver of [Metallium-OS](https://github.com/MetalliumOS/Metallium-kernel): a virtio-rng device driven from user space.
 Licensed Apache-2.0 OR MIT.
 
 The kernel used to read the device itself, once, while it probed the bus. Now it only finds the device, confines it behind the IOMMU
@@ -24,7 +24,7 @@ to the kernel with the `ADD_ENTROPY` system call, which folds them into the gene
 * **A compromised driver** can withhold entropy or contribute bytes it knows, but it cannot read the generator or lower its entropy.
 
 ## Building and testing
-This repository and the OS repository must sit **side by side** (`~/Desktop/metallium-os` and `~/Desktop/metallium-entropy-userspace`,
+This repository and the OS repository must sit **side by side** (`~/Desktop/Metallium-kernel` and `~/Desktop/Metallium-entropy`,
 say): the manifests refer to each other by relative path.
 
     cargo check                  # here: the driver compiles (on the host too; the system-call layer has host stand-ins)
